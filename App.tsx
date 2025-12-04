@@ -19,7 +19,12 @@ export const AuthContext = React.createContext<{
   logout: () => {},
 });
 
-const ProtectedRoute = ({ children }: { children?: React.ReactNode }) => {
+// Explicitly define Props for ProtectedRoute to resolve TypeScript errors
+interface ProtectedRouteProps {
+  children?: React.ReactNode;
+}
+
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const { user } = React.useContext(AuthContext);
   if (!user) return <Navigate to="/" replace />;
   return <>{children}</>;
